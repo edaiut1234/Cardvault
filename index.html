@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17243a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CardVault">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>CardVault Elite</title>
+<style>
+:root{--navy:#17243a;--navy2:#243650;--gold:#d69b42;--paper:#f4f1e9;--ink:#202b3a;--muted:#6d7887;--line:#e4e0d7;--green:#16834b;--red:#bd4141}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,var(--navy),#263d5a);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.5px}.logo{background:var(--gold);color:var(--navy);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:23px}
+.kicker{color:#efc778;font-size:11px;font-weight:800;letter-spacing:2px;margin-top:3px}
+h1{font-size:27px;line-height:1.1;margin:19px 0 6px}header p{color:#c9d3df;margin:0;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #19283a0a}
+.stat small,.muted{color:var(--muted)}.stat small{font-size:12px}.stat strong{display:block;font-size:22px;margin-top:5px;letter-spacing:-.5px}.gold{color:#a96e17}.green{color:var(--green)}.red{color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#657184;font-size:10px;padding:7px 1px;display:flex;flex-direction:column;align-items:center;gap:4px}nav button span{font-size:19px}nav button.active{color:#9b671b;font-weight:800}
+h2{font-size:20px;margin:8px 0 12px}h3{font-size:16px;margin:0 0 8px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px}
+button,.button{border:0;border-radius:11px;background:var(--navy);color:white;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}.button.goldbtn{background:var(--gold);color:#17243a}.button.secondary{background:#edf0f4;color:var(--navy)}.button.danger{background:#fff0f0;color:var(--red)}.button.full{width:100%}
+input,select{width:100%;padding:12px;border:1px solid #d8dce2;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-height:46px}
+label{display:block;font-size:12px;font-weight:800;color:#596575;margin:12px 0 6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid>div{min-width:0}
+.card{margin:10px 0}.cardtop{display:flex;justify-content:space-between;gap:12px}.cardtitle{font-weight:800;font-size:16px}.tag{display:inline-block;background:#f4ead7;color:#815516;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:800;margin:5px 4px 0 0}
+.value{font-size:20px;font-weight:900;white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.empty{text-align:center;padding:30px 15px;color:var(--muted)}.empty .emoji{font-size:38px;margin-bottom:8px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar>*{flex:1;min-width:120px}
+.hidden{display:none!important}.note{font-size:12px;color:var(--muted);line-height:1.5}.bar{height:9px;background:#eee9df;border-radius:99px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.actions{display:flex;gap:7px;margin-top:12px}.actions button{flex:1;padding:10px 7px;font-size:12px}
+footer{text-align:center;color:#89919b;font-size:11px;padding:20px 0}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}main{padding:22px}.formgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">🏆</div><div>CARDVAULT<div class="kicker">ELITE · SPORTS COLLECTOR</div></div></div>
+  <h1>Your collection.<br>Your legacy.</h1>
+  <p>Your personal home for sports cards, values, grading and collecting goals.</p>
+</header>
+<main>
+<section id="dashboard">
+  <div class="stats">
+    <div class="stat"><small>Collection value</small><strong class="gold" id="totalValue">$0.00</strong></div>
+    <div class="stat"><small>Cards owned</small><strong id="cardCount">0</strong></div>
+    <div class="stat"><small>Total invested</small><strong id="invested">$0.00</strong></div>
+    <div class="stat"><small>Estimated gain / loss</small><strong id="profit">$0.00</strong></div>
+  </div>
+  <div class="sectionhead"><h2>Portfolio overview</h2><span class="tag">MY VAULT</span></div>
+  <div class="panel">
+    <div class="row"><span class="muted">Estimated return</span><strong id="roi">—</strong></div>
+    <div class="row"><span class="muted">Unique card entries</span><strong id="entries">0</strong></div>
+    <div class="row"><span class="muted">Wishlist cards</span><strong id="wishCount">0</strong></div>
+  </div>
+  <div class="sectionhead"><h2>Value by sport</h2></div><div class="panel" id="sportBreakdown"></div>
+  <div class="sectionhead"><h2>Recently added</h2><button class="button goldbtn" onclick="showTab('add')">＋ Add card</button></div>
+  <div id="recent"></div>
+</section>
+
+<section id="collection" class="hidden">
+  <div class="sectionhead"><h2>My collection</h2><span class="tag" id="collectionCount">0 cards</span></div>
+  <input id="search" placeholder="Search player, team, set…" oninput="renderCollection()">
+  <div class="toolbar" style="margin-top:9px">
+    <select id="sportFilter" onchange="renderCollection()"><option>All sports</option><option>Basketball</option><option>Football</option><option>Baseball</option><option>Hockey</option><option>Soccer</option><option>Other</option></select>
+    <select id="sortBy" onchange="renderCollection()"><option value="value">Highest value</option><option value="name">Player name</option><option value="year">Newest year</option></select>
+  </div>
+  <div id="cardList"></div>
+</section>
+
+<section id="add" class="hidden">
+  <h2>Add a sports card</h2>
+  <form id="cardForm">
+    <label>Sport</label><select id="sport"><option>Basketball</option><option>Football</option><option>Baseball</option><option>Hockey</option><option>Soccer</option><option>Other</option></select>
+    <label>Player name *</label><input id="player" required placeholder="e.g. Michael Jordan">
+    <div class="formgrid"><div><label>Team</label><input id="team" placeholder="Chicago Bulls"></div><div><label>Year</label><input id="year" inputmode="numeric" placeholder="2024"></div></div>
+    <label>Brand / set</label><input id="set" placeholder="Panini Prizm, Topps Chrome…">
+    <div class="formgrid"><div><label>Card number</label><input id="number" placeholder="#123"></div><div><label>Parallel / variation</label><input id="parallel" placeholder="Silver, Gold, Rookie…"></div></div>
+    <label>Condition</label><select id="condition"><option>Gem Mint</option><option>Mint</option><option selected>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Damaged</option></select>
+    <label>Grading</label><select id="grade"><option>Raw</option><option>PSA 10</option><option>PSA 9</option><option>PSA 8</option><option>PSA 7</option><option>BGS 10</option><option>BGS 9.5</option><option>BGS 9</option><option>CGC 10</option><option>CGC 9.5</option><option>SGC 10</option><option>SGC 9.5</option><option>Other Graded</option></select>
+    <div class="formgrid"><div><label>Quantity</label><input id="qty" type="number" min="1" step="1" value="1" required></div><div><label>Purchase price each ($)</label><input id="cost" type="number" min="0" step=".01" placeholder="0.00" required></div></div>
+    <label>Estimated market value each ($)</label><input id="value" type="number" min="0" step=".01" placeholder="0.00" required>
+    <p class="note">Values are estimates you enter. Live market prices are not connected in this version.</p>
+    <button class="button goldbtn full" type="submit">Save card to my vault</button>
+  </form>
+</section>
+
+<section id="analytics" class="hidden">
+  <h2>Collection analytics</h2>
+  <div class="panel">
+    <div class="row"><span class="muted">Market value</span><strong id="aValue">$0.00</strong></div>
+    <div class="row"><span class="muted">Purchase cost</span><strong id="aCost">$0.00</strong></div>
+    <div class="row"><span class="muted">Unrealized gain / loss</span><strong id="aProfit">$0.00</strong></div>
+    <div class="row"><span class="muted">Return on investment</span><strong id="aRoi">—</strong></div>
+  </div>
+  <div class="sectionhead"><h2>Top cards</h2></div><div id="topCards"></div>
+  <div class="sectionhead"><h2>Grading breakdown</h2></div><div class="panel" id="gradingBreakdown"></div>
+  <div class="sectionhead"><h2>Data backup</h2></div>
+  <div class="panel">
+    <p class="note">Export a backup file to keep a copy of your collection. Import it later on this device or another one.</p>
+    <div class="toolbar"><button class="button" onclick="exportData()">Export backup</button><label class="button secondary" style="text-align:center;margin:0;display:grid;place-items:center">Import backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div>
+  </div>
+</section>
+
+<section id="wishlist" class="hidden">
+  <h2>Collector wishlist</h2>
+  <div class="panel">
+    <label>Card / player wanted</label><input id="wishName" placeholder="e.g. Victor Wembanyama rookie">
+    <label>Target price ($)</label><input id="wishPrice" type="number" min="0" step=".01" placeholder="0.00">
+    <button class="button goldbtn full" style="margin-top:12px" onclick="addWish()">＋ Add to wishlist</button>
+  </div>
+  <div id="wishList"></div>
+</section>
+<footer> CARDVAULT ELITE · YOUR COLLECTION STAYS ON THIS DEVICE<br>Use Export backup regularly to protect your data.</footer>
+</main>
+<nav>
+  <button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><span>⌂</span>Home</button>
+  <button data-tab="collection" onclick="showTab('collection')"><span>▤</span>Cards</button>
+  <button data-tab="add" onclick="showTab('add')"><span>＋</span>Add</button>
+  <button data-tab="analytics" onclick="showTab('analytics')"><span>▥</span>Stats</button>
+  <button data-tab="wishlist" onclick="showTab('wishlist')"><span>☆</span>Wishlist</button>
+</nav>
+<script>
+const KEY='cardvault-elite-v1';
+let cards=[], wishlist=[];
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');cards=Array.isArray(d.cards)?d.cards:[];wishlist=Array.isArray(d.wishlist)?d.wishlist:[]}catch(e){cards=[];wishlist=[]}renderAll()}
+function save(){localStorage.setItem(KEY,JSON.stringify({cards,wishlist}));renderAll()}
+function totals(){return {value:cards.reduce((s,c)=>s+c.value*c.qty,0),cost:cards.reduce((s,c)=>s+c.cost*c.qty,0),qty:cards.reduce((s,c)=>s+c.qty,0)}}
+function showTab(tab){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='collection')renderCollection();if(tab==='analytics')renderAnalytics();if(tab==='wishlist')renderWishlist();window.scrollTo(0,0)}
+function cardMarkup(c,withActions=true){return `<article class="card"><div class="cardtop"><div><div class="cardtitle">${esc(c.player)}</div><div class="muted" style="font-size:12px">${esc(c.year)} ${esc(c.set)} · ${esc(c.team)}</div><span class="tag">${esc(c.sport)}</span><span class="tag">${esc(c.grade)}</span>${c.parallel?`<span class="tag">${esc(c.parallel)}</span>`:''}</div><div class="value gold">${money(c.value*c.qty)}</div></div><div class="row muted" style="font-size:12px"><span>${esc(c.condition)} · Qty ${c.qty}</span><span>${money(c.value)} each</span></div><div class="row muted" style="font-size:12px"><span>Paid ${money(c.cost)} each</span><span class="${c.value>=c.cost?'green':'red'}">${c.value>=c.cost?'+':'−'}${money(Math.abs(c.value-c.cost)*c.qty)}</span></div>${withActions?`<div class="actions"><button class="button secondary" onclick="editValue('${c.id}')">Update value</button><button class="button danger" onclick="deleteCard('${c.id}')">Remove</button></div>`:''}</article>`}
+function renderAll(){const t=totals(),p=t.value-t.cost; $('totalValue').textContent=money(t.value);$('cardCount').textContent=t.qty;$('invested').textContent=money(t.cost);$('profit').textContent=(p>=0?'+':'−')+money(Math.abs(p));$('profit').className=p>=0?'green':'red';$('roi').textContent=t.cost?(p/t.cost*100).toFixed(1)+'%':'—';$('entries').textContent=cards.length;$('wishCount').textContent=wishlist.length;$('collectionCount').textContent=t.qty+' cards';
+const sports=['Basketball','Football','Baseball','Hockey','Soccer','Other'];$('sportBreakdown').innerHTML=sports.map(s=>{const v=cards.filter(c=>c.sport===s).reduce((a,c)=>a+c.value*c.qty,0);return `<div class="row"><span>${s}</span><strong>${money(v)}</strong></div><div class="bar"><i style="width:${t.value?100*v/t.value:0}%"></i></div>`}).join('');
+$('recent').innerHTML=cards.length?[...cards].slice(-3).reverse().map(c=>cardMarkup(c,false)).join(''):'<div class="empty"><div class="emoji">🏆</div><strong>Your vault is waiting</strong><p>Add your first sports card to get started.</p></div>';
+}
+function renderCollection(){const q=$('search').value.toLowerCase(),f=$('sportFilter').value,s=$('sortBy').value;let list=cards.filter(c=>(f==='All sports'||c.sport===f)&&[c.player,c.team,c.set,c.year,c.parallel].join(' ').toLowerCase().includes(q));list.sort((a,b)=>s==='name'?a.player.localeCompare(b.player):s==='year'?String(b.year).localeCompare(String(a.year)):b.value-a.value);$('cardList').innerHTML=list.length?list.map(c=>cardMarkup(c)).join(''):'<div class="empty"><div class="emoji">🗂️</div><strong>No cards found</strong><p>Add a card or change your search.</p></div>'}
+$('cardForm').addEventListener('submit',e=>{e.preventDefault();const n=Number($('qty').value),cost=Number($('cost').value),value=Number($('value').value);if(!Number.isInteger(n)||n<1||cost<0||value<0)return;cards.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),sport:$('sport').value,player:$('player').value.trim(),team:$('team').value.trim(),year:$('year').value.trim(),set:$('set').value.trim(),number:$('number').value.trim(),parallel:$('parallel').value.trim(),condition:$('condition').value,grade:$('grade').value,qty:n,cost,value});e.target.reset();$('qty').value=1;$('condition').value='Near Mint';save();showTab('collection')});
+function deleteCard(id){if(confirm('Remove this card from your collection?')){cards=cards.filter(c=>c.id!==id);save()}}
+function editValue(id){const c=cards.find(x=>x.id===id);if(!c)return;const v=prompt('New estimated market value per card ($):',c.value);if(v===null)return;if(v.trim()===''||!Number.isFinite(Number(v))||Number(v)<0){alert('Enter a valid price.');return}c.value=Number(v);save()}
+function renderAnalytics(){const t=totals(),p=t.value-t.cost;$('aValue').textContent=money(t.value);$('aCost').textContent=money(t.cost);$('aProfit').textContent=(p>=0?'+':'−')+money(Math.abs(p));$('aProfit').className=p>=0?'green':'red';$('aRoi').textContent=t.cost?(p/t.cost*100).toFixed(2)+'%':'—';$('topCards').innerHTML=[...cards].sort((a,b)=>b.value-a.value).slice(0,5).map(c=>cardMarkup(c,false)).join('')||'<p class="muted">Add cards to see your top cards.</p>';const gs=['Raw','PSA','BGS','CGC','SGC','Other Graded'];$('gradingBreakdown').innerHTML=gs.map(g=>`<div class="row"><span>${g}</span><strong>${cards.filter(c=>g==='Raw'?c.grade==='Raw':c.grade.startsWith(g)).reduce((a,c)=>a+c.qty,0)}</strong></div>`).join('')}
+function addWish(){const name=$('wishName').value.trim(),price=Number($('wishPrice').value);if(!name||$('wishPrice').value===''||price<0)return alert('Enter a card name and target price.');wishlist.push({id:String(Date.now()),name,price});$('wishName').value='';$('wishPrice').value='';save();renderWishlist()}
+function renderWishlist(){$('wishList').innerHTML=wishlist.length?wishlist.map(w=>`<article class="card"><div class="cardtop"><strong>${esc(w.name)}</strong><strong class="gold">${money(w.price)}</strong></div><div class="actions"><button class="button danger" onclick="removeWish('${w.id}')">Remove</button></div></article>`).join(''):'<div class="empty">☆<p>Your wishlist is empty.</p></div>'}
+function removeWish(id){wishlist=wishlist.filter(w=>w.id!==id);save();renderWishlist()}
+function exportData(){const blob=new Blob([JSON.stringify({cards,wishlist,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cardvault-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.cards)||!Array.isArray(d.wishlist))throw Error();if(confirm('Replace this device’s CardVault data with the backup?')){cards=d.cards;wishlist=d.wishlist;save();alert('Backup imported.')}}catch(err){alert('That backup file could not be read.')}};r.readAsText(file)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+load();
+</script>
+</body>
+</html>
